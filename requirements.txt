@@ -1,0 +1,12 @@
+# 后端 API 与音频接入服务
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2
+
+# 雷达采集、分析与数据处理
+numpy
+scipy
+
+# 外部音频模型推理，可按机器 CPU/GPU 环境改为 PyTorch 官方安装命令
+torch
+transformers

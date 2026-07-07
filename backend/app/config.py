@@ -1,0 +1,27 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+
+APP_DIR = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = APP_DIR.parent
+DATA_ROOT = PROJECT_ROOT / "data"
+
+SUBJECTS_DIR = DATA_ROOT / "subjects"
+SESSIONS_DIR = DATA_ROOT / "sessions"
+RUNTIME_DIR = DATA_ROOT / "runtime"
+ACTIVE_SESSION_FILE = RUNTIME_DIR / "active_session.json"
+SQLITE_DB_PATH = DATA_ROOT / "sleep_monitor.sqlite3"
+AUTH_TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60
+
+RADAR_HOST = "0.0.0.0"
+RADAR_PORT = 9988
+RADAR_EVENT_HOST = "127.0.0.1"
+RADAR_EVENT_PORT = 9988
+
+AUDIO_SERVICE_HOST = "127.0.0.1"
+AUDIO_SERVICE_PORT = 8081
+AUDIO_SERVICE_BASE_URL = f"http://{AUDIO_SERVICE_HOST}:{AUDIO_SERVICE_PORT}"
+
+DEFAULT_AUDIO_SAMPLE_RATE_HZ = 16000
+DEFAULT_AUDIO_CHANNELS = 1

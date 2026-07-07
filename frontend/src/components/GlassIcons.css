@@ -1,0 +1,226 @@
+.glass-icon-btns {
+  display: grid;
+  grid-gap: 5em;
+  grid-template-columns: repeat(2, 1fr);
+  margin: auto;
+  padding: 3em 0;
+  overflow: visible;
+}
+
+.glass-icon-btns--compact {
+  grid-gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(76px, 1fr));
+  align-items: start;
+  justify-items: center;
+  margin: 0;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.glass-icon-btn {
+  position: relative;
+  width: 4.5em;
+  height: 4.5em;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  perspective: 24em;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-icon-btns--compact .glass-icon-btn {
+  width: 3.9rem;
+  height: 3.9rem;
+}
+
+.glass-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.glass-icon-btn__back,
+.glass-icon-btn__front,
+.glass-icon-btn__label {
+  transition:
+    opacity 0.3s cubic-bezier(0.83, 0, 0.17, 1),
+    transform 0.3s cubic-bezier(0.83, 0, 0.17, 1),
+    box-shadow 0.3s cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.glass-icon-btn__back,
+.glass-icon-btn__front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25em;
+}
+
+.glass-icon-btns--compact .glass-icon-btn__back,
+.glass-icon-btns--compact .glass-icon-btn__front {
+  border-radius: 1rem;
+}
+
+.glass-icon-btn__back {
+  display: block;
+  box-shadow: 0.5em -0.5em 0.75em hsla(223, 10%, 10%, 0.15);
+  transform: rotate(15deg);
+  transform-origin: 100% 100%;
+  will-change: transform;
+}
+
+.glass-icon-btn__front {
+  display: flex;
+  background-color: hsla(0, 0%, 100%, 0.16);
+  box-shadow: 0 0 0 0.1em hsla(0, 0%, 100%, 0.32) inset;
+  transform-origin: 80% 50%;
+  will-change: transform;
+  backdrop-filter: blur(0.75em);
+  -webkit-backdrop-filter: blur(0.75em);
+}
+
+.glass-icon-btn__icon {
+  display: flex;
+  width: 1.55em;
+  height: 1.55em;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  color: #ffffff;
+}
+
+.glass-icon-btn__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.25;
+}
+
+.glass-icon-btn__label {
+  position: absolute;
+  top: 100%;
+  right: -1rem;
+  left: -1rem;
+  min-height: 1.4rem;
+  color: var(--studio-ink-soft, #424245);
+  font-size: 0.85em;
+  font-weight: 620;
+  line-height: 1.35;
+  opacity: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  transform: translateY(0);
+  white-space: nowrap;
+}
+
+.glass-icon-btns--compact .glass-icon-btn__label {
+  opacity: 1;
+  transform: translateY(18%);
+}
+
+.glass-icon-btn:not(:disabled):focus-visible .glass-icon-btn__back,
+.glass-icon-btn:not(:disabled):hover .glass-icon-btn__back,
+.glass-icon-btn--active .glass-icon-btn__back {
+  transform: rotate(25deg) translate3d(-0.5em, -0.5em, 0.5em);
+}
+
+.glass-icon-btn:not(:disabled):focus-visible .glass-icon-btn__front,
+.glass-icon-btn:not(:disabled):hover .glass-icon-btn__front,
+.glass-icon-btn--active .glass-icon-btn__front {
+  box-shadow:
+    0 0 0 0.1em hsla(0, 0%, 100%, 0.38) inset,
+    0 18px 34px -28px rgba(0, 0, 0, 0.42);
+  transform: translate3d(0, 0, 2em);
+}
+
+.glass-icon-btn:not(:disabled):focus-visible .glass-icon-btn__label,
+.glass-icon-btn:not(:disabled):hover .glass-icon-btn__label {
+  opacity: 1;
+  transform: translateY(20%);
+}
+
+@media (min-width: 768px) {
+  .glass-icon-btns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .glass-icon-btns--compact {
+    grid-template-columns: repeat(2, minmax(76px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-icon-btns--compact {
+    grid-template-columns: repeat(2, minmax(70px, 1fr));
+    grid-gap: 1.25rem;
+  }
+}
+
+.heart-import-file-control {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--studio-line, #d2d2d7);
+  border-radius: var(--studio-radius, 8px);
+  background: #ffffff;
+  padding: 4px 10px 4px 7px;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.02);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.heart-import-file-control:focus-within,
+.heart-import-file-control:hover {
+  border-color: var(--studio-accent, #0071e3);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.heart-import-glass.glass-icon-btns {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  grid-gap: 0;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.heart-import-glass.glass-icon-btns--compact {
+  grid-template-columns: 1fr;
+}
+
+.heart-import-glass .glass-icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.heart-import-glass .glass-icon-btn__back,
+.heart-import-glass .glass-icon-btn__front {
+  border-radius: 0.62rem;
+}
+
+.heart-import-glass .glass-icon-btn__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.heart-import-glass .glass-icon-btn__label {
+  display: none;
+}
+
+.heart-import-file-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--studio-ink-soft, #424245);
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
